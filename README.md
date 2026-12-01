@@ -85,7 +85,7 @@ A movie dashboard built from scratch with a custom Vanilla JavaScript MVC archit
 
 ## 🤝 Let's Connect
 
-- 🌐 **Portfolio:** [molamikedevs.vercel.app](https://molamikedevs.vercel.app)
+- 🌐 **Portfolio:** [molamikedevs.vercel.app](https://molamikedevs.com)
 - 💼 **LinkedIn:** [Lamin Foday](https://www.linkedin.com/in/molamikedevs)
 - 📧 **Email:** molamikedevs@gmail.com
 
