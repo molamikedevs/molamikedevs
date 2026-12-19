@@ -1,28 +1,8 @@
-import {
-  JetBrains_Mono,
-  Newsreader,
-  Schibsted_Grotesk,
-} from 'next/font/google';
+import { Figtree } from 'next/font/google';
 
-// Body and UI text.
-export const schibsted = Schibsted_Grotesk({
-  variable: '--font-schibsted',
+export const figtree = Figtree({
   subsets: ['latin'],
-  display: 'swap',
-});
-
-// Display name and the italic taglines beside section headings.
-export const newsreader = Newsreader({
-  variable: '--font-newsreader',
-  subsets: ['latin'],
-  style: ['normal', 'italic'],
-  axes: ['opsz'],
-  display: 'swap',
-});
-
-// Project descriptions, dates, counts and the footer.
-export const jetbrainsMono = JetBrains_Mono({
-  variable: '--font-jetbrains-mono',
-  subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800'],
+  variable: '--font-figtree',
   display: 'swap',
 });

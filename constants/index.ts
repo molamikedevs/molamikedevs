@@ -1,26 +1,4 @@
 import { siteConfig } from '@/config/site';
-import {
-  Boxes,
-  Code2,
-  Component,
-  Database,
-  FileJson,
-  Gauge,
-  GitBranch,
-  Globe,
-  HardDrive,
-  Leaf,
-  ListChecks,
-  type LucideIcon,
-  Package,
-  Palette,
-  RefreshCw,
-  Server,
-  ShieldCheck,
-  Terminal,
-  Triangle,
-  Zap,
-} from 'lucide-react';
 
 export const links = [
   { label: 'GitHub', href: siteConfig.links.github },
@@ -41,161 +19,174 @@ export type ProjectImage = {
 type ProjectLink = {
   label: string;
   href: string;
-  primary?: boolean;
+  kind: 'primary' | 'secondary' | 'text';
 };
 
+export type LineTone = 'red' | 'blue' | 'amber';
+
 export type Project = {
+  id: string;
   name: string;
-  note: string;
+  kind: string;
+  status: string;
+  mapNote: string;
+  tone: LineTone;
   description: string;
-  decision?: string;
+  decision: string;
   demoNote?: string;
+  stops: string[];
   stack: string[];
   links: ProjectLink[];
-  desktop?: ProjectImage;
-  phone?: ProjectImage;
+  desktop: ProjectImage;
 };
 
 const ESTATLY_URL = 'https://estatly-three.vercel.app';
 
 export const projects: Project[] = [
   {
+    id: 'dersly',
     name: 'Dersly',
-    note: 'I teach my own 48 students on this.',
+    kind: 'Learning platform',
+    status: 'Live, 65 students',
+    mapNote: '65 students',
+    tone: 'red',
     description:
       'A learning platform I built for my English students. They sign in for homework and materials and take a placement test that sets their level. I manage students, groups and assignments from one place.',
-    demoNote: 'Real students use Dersly, so the demo runs on sample data.',
-    stack: ['Next.js', 'TypeScript', 'Supabase', 'Tailwind CSS', 'shadcn/ui'],
+    decision:
+      'I teach 65 students on Dersly, so the demo never touches their data. It runs on sample data inside the app, and the demo links live only here, not on the Dersly sign-in page.',
+    stops: [
+      'Level test',
+      'Homework',
+      'Monthly quiz',
+      '8-lesson packages',
+      'Chat',
+    ],
+    stack: ['Next.js', 'TypeScript', 'Supabase', 'PostgreSQL', 'Tailwind CSS'],
     links: [
       {
         label: 'View teacher demo',
         href: 'https://dersly.pro/demo/teacher',
-        primary: true,
+        kind: 'primary',
       },
       {
         label: 'View student demo',
         href: 'https://dersly.pro/demo/student',
-        primary: true,
+        kind: 'secondary',
       },
       {
         label: 'Read the code',
         href: 'https://github.com/molamikedevs/dersly',
+        kind: 'text',
       },
     ],
     desktop: {
       src: '/dersly.png',
-      width: 2487,
-      height: 1318,
-      alt: "Dersly student home: tonight's lesson with a join button, lesson package progress and recent materials",
+      width: 2534,
+      height: 1328,
+      alt: "Dersly student home screen showing the next lesson and this week's homework",
     },
   },
   {
+    id: 'estatly',
     name: 'Estatly',
-    note: 'Roles, approvals and database-level security.',
+    kind: 'Property management',
+    status: 'Demo, 3 roles',
+    mapNote: '3 roles',
+    tone: 'blue',
     description:
       'An internal property management platform for real estate agencies, with three roles (admin, manager, agent), a property approval workflow, client and viewing management, and a live dashboard.',
     decision:
       'Every permission is enforced in Postgres with row-level security and triggers. Zod validates forms in the browser, and the database has the final say. Hiding a button is never the only guard.',
     demoNote: 'No signup. Pick admin, manager or agent on the sign-in page.',
-    stack: [
-      'React',
-      'TypeScript',
-      'Vite',
-      'Supabase',
-      'TanStack Query',
-      'Tailwind CSS',
-    ],
+    stops: ['Admin', 'Manager', 'Agent', 'Approvals', 'Viewings'],
+    stack: ['React', 'TypeScript', 'Vite', 'Supabase', 'TanStack Query', 'Zod'],
     links: [
       {
         label: 'Try the demo',
         href: `${ESTATLY_URL}/login`,
-        primary: true,
+        kind: 'primary',
       },
       {
         label: 'Read the code',
         href: 'https://github.com/molamikedevs/estatly',
+        kind: 'text',
       },
     ],
     desktop: {
       src: '/estatly.png',
       width: 2423,
       height: 1410,
-      alt: 'Estatly agency dashboard: listings waiting for approval, next viewings, and totals for published listings, offers, clients and viewings',
+      alt: 'Estatly agency dashboard showing listings waiting for approval, upcoming viewings and totals for listings, offers, clients and viewings',
     },
   },
   {
-    name: 'TinyMoviez Dashboard',
-    note: 'No framework, on purpose.',
+    id: 'tinymoviez',
+    name: 'TinyMoviez',
+    kind: 'Movie dashboard',
+    status: 'Live',
+    mapNote: 'Live',
+    tone: 'amber',
     description:
       'A movie dashboard built from scratch on a custom Vanilla JavaScript MVC architecture: pagination, bookmarks, recent search history and multi-level filtering, all through direct DOM manipulation.',
     decision:
       'I left out frameworks on purpose to show I can structure an app myself, with object-oriented models, views and controllers and no library doing that work for me.',
+    stops: ['Search', 'Filters', 'Bookmarks', 'History', 'Pagination'],
     stack: ['Vanilla JavaScript', 'OOP', 'MVC Architecture', 'TMDB API'],
     links: [
       {
         label: 'Open the live app',
         href: 'https://tiny-moviez-five.vercel.app',
-        primary: true,
+        kind: 'primary',
       },
       {
         label: 'Read the code',
         href: 'https://github.com/molamikedevs/tiny-moviez',
+        kind: 'text',
       },
     ],
     desktop: {
       src: '/tiny-movie.png',
       width: 2436,
       height: 1394,
-      alt: 'TinyMoviez TV shows page: a featured show, trending TV shows and a coming soon list',
+      alt: 'TinyMoviez TV shows page showing a featured show, trending TV shows and a coming soon list',
     },
   },
 ];
 
-type Skill = {
-  name: string;
-  icon: LucideIcon;
-};
-
-type SkillGroup = {
+type StackLine = {
   label: string;
-  skills: Skill[];
+  tone: LineTone | 'ink';
+  skills: string[];
 };
 
-export const skillGroups: SkillGroup[] = [
+export const stackLines: StackLine[] = [
   {
     label: 'Frontend',
+    tone: 'red',
     skills: [
-      { name: 'React', icon: Code2 },
-      { name: 'Next.js', icon: Globe },
-      { name: 'TypeScript', icon: Terminal },
-      { name: 'JavaScript', icon: FileJson },
-      { name: 'Tailwind CSS', icon: Palette },
-      { name: 'shadcn/ui', icon: Component },
-      { name: 'TanStack Query', icon: RefreshCw },
-      { name: 'React Hook Form', icon: ListChecks },
+      'React',
+      'Next.js',
+      'TypeScript',
+      'JavaScript',
+      'Tailwind CSS',
+      'shadcn/ui',
+      'TanStack Query',
+      'React Hook Form',
     ],
   },
   {
     label: 'Backend',
-    skills: [
-      { name: 'Node.js', icon: Server },
-      { name: 'PostgreSQL', icon: Database },
-      { name: 'Supabase', icon: Database },
-      { name: 'REST APIs', icon: Zap },
-      { name: 'Zod', icon: ShieldCheck },
-      { name: 'MongoDB', icon: Leaf },
-      { name: 'Appwrite', icon: Boxes },
-    ],
+    tone: 'blue',
+    skills: ['Node.js', 'REST APIs', 'Zod', 'Appwrite'],
+  },
+  {
+    label: 'Data',
+    tone: 'amber',
+    skills: ['PostgreSQL', 'Supabase', 'MongoDB'],
   },
   {
     label: 'Tools',
-    skills: [
-      { name: 'Git', icon: GitBranch },
-      { name: 'GitHub', icon: GitBranch },
-      { name: 'Vercel', icon: Triangle },
-      { name: 'pgAdmin', icon: HardDrive },
-      { name: 'Vite', icon: Gauge },
-      { name: 'pnpm', icon: Package },
-    ],
+    tone: 'ink',
+    skills: ['Git', 'GitHub', 'Vercel', 'pgAdmin', 'Vite', 'pnpm'],
   },
 ];
