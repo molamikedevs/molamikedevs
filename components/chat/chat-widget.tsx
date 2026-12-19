@@ -1,6 +1,6 @@
 'use client';
 
-import { MessageCircle, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import ChatPanel from '@/components/chat/chat-panel';
@@ -11,8 +11,7 @@ const PANEL_ID = 'assistant-panel';
 export default function ChatWidget() {
   const [isOpen, setIsOpen] = useState(false);
   const launcher = useRef<HTMLButtonElement>(null);
-  // Whatever opened the panel gets focus back when it closes: the floating
-  // launcher on larger screens, the header button on phones.
+  // Whatever opened the panel gets focus back when it closes.
   const opener = useRef<HTMLElement | null>(null);
 
   const openPanel = useCallback(() => {
@@ -25,15 +24,13 @@ export default function ChatWidget() {
 
   const closePanel = useCallback(() => {
     setIsOpen(false);
-    (opener.current ?? launcher.current)?.focus();
+    (opener.current ?? launcher.current)?.focus({ preventScroll: true });
   }, []);
 
   useEffect(() => {
     window.addEventListener(OPEN_ASSISTANT_EVENT, openPanel);
     return () => window.removeEventListener(OPEN_ASSISTANT_EVENT, openPanel);
   }, [openPanel]);
-
-  const Icon = isOpen ? X : MessageCircle;
 
   return (
     <>
@@ -46,9 +43,16 @@ export default function ChatWidget() {
         onClick={isOpen ? closePanel : openPanel}
         aria-expanded={isOpen}
         aria-controls={PANEL_ID}
-        className="fixed right-4 bottom-4 z-50 hidden h-10 cursor-pointer items-center gap-2 rounded-full border bg-popover px-4 text-sm font-medium text-popover-foreground shadow-md transition-colors hover:bg-accent sm:inline-flex"
+        className="fixed right-5 bottom-5 z-50 hidden h-12 cursor-pointer items-center gap-2.5 rounded-full bg-primary pr-5 pl-4 text-[15px] font-bold text-primary-foreground shadow-[0_14px_34px_-12px_rgba(0,0,0,0.5)] transition-transform hover:-translate-y-0.5 sm:inline-flex"
       >
-        <Icon aria-hidden="true" className="size-4 text-brand" />
+        {isOpen ? (
+          <X aria-hidden="true" className="size-4" />
+        ) : (
+          <span
+            aria-hidden="true"
+            className="size-3.5 rounded-full border-[3px] border-primary-foreground bg-line-blue"
+          />
+        )}
         {isOpen ? 'Close' : 'Ask AI'}
       </button>
     </>

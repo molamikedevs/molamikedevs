@@ -1,5 +1,5 @@
 import { siteConfig } from '@/config/site';
-import { projects, skillGroups } from '@/constants/index';
+import { projects, stackLines } from '@/constants/index';
 import { knowledge } from '@/constants/knowledge';
 
 // Everything the assistant is allowed to know. Projects, skills and contact
@@ -17,9 +17,9 @@ const facts = {
       url: link.href,
     })),
   })),
-  skills: skillGroups.map((group) => ({
-    group: group.label,
-    skills: group.skills.map((skill) => skill.name),
+  skills: stackLines.map((line) => ({
+    group: line.label,
+    skills: line.skills,
   })),
   contact: {
     email: siteConfig.email,

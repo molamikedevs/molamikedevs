@@ -5,11 +5,10 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-sans: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-newsreader), ui-serif, Georgia, serif;
-  --font-mono:
-    var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
-  --font-heading: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -29,8 +28,17 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-brand: var(--brand);
-  --color-hatch: var(--hatch);
+  --color-chip: var(--chip);
+  --color-rail: var(--rail);
+  --color-signal: var(--signal);
+  --color-line-red: var(--line-red);
+  --color-line-red-foreground: var(--line-red-foreground);
+  --color-line-blue: var(--line-blue);
+  --color-line-blue-foreground: var(--line-blue-foreground);
+  --color-line-amber: var(--line-amber);
+  --color-line-amber-foreground: var(--line-amber-foreground);
+  --color-desk: var(--desk);
+  --color-desk-foreground: var(--desk-foreground);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -46,90 +54,97 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@theme {
-  /* Width of the page: the margin column plus the content beside it. */
-  --container-page: 60rem;
-  /* Width of the margin column. */
-  --spacing-rail: 10rem;
-}
-
-/* Light theme: navy ink on warm paper, cobalt accent. */
+/* Light: white ground, ink, and three line colours. */
 :root {
-  --radius: 0.5rem;
+  --radius: 1rem;
 
-  /* The one off-white. It is the light background and the dark theme's text,
-     so change it here and both themes follow. Its hex value (#f5f2ec) is
-     also in siteConfig.themeColors for the phone's browser bar. */
-  --paper: oklch(0.962 0.009 85);
-
-  /* Space kept clear of the notch and the home indicator on phones. */
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --safe-left: env(safe-area-inset-left, 0px);
   --safe-right: env(safe-area-inset-right, 0px);
 
-  --background: var(--paper);
-  --foreground: #0e1a2b;
-  --card: var(--paper);
-  --card-foreground: #0e1a2b;
-  --popover: oklch(0.985 0.006 85);
-  --popover-foreground: #0e1a2b;
-  --primary: #2b3fe0;
-  --primary-foreground: var(--paper);
-  --secondary: oklch(0.925 0.011 85);
-  --secondary-foreground: #0e1a2b;
-  --muted: oklch(0.935 0.01 85);
-  --muted-foreground: #4b5565;
-  --accent: oklch(0.915 0.012 85);
-  --accent-foreground: #0e1a2b;
-  --destructive: #c62f1c;
-  --border: oklch(0.83 0.014 85);
-  --input: oklch(0.83 0.014 85);
-  --ring: #2b3fe0;
+  /* Also in siteConfig.themeColors for the phone's browser bar. */
+  --background: #ffffff;
+  --foreground: #111418;
+  --card: #f4f5f6;
+  --card-foreground: #111418;
+  --popover: #ffffff;
+  --popover-foreground: #111418;
+  --primary: #111418;
+  --primary-foreground: #ffffff;
+  --secondary: #f4f5f6;
+  --secondary-foreground: #111418;
+  --muted: #f4f5f6;
+  --muted-foreground: #555b63;
+  --accent: #e9ebee;
+  --accent-foreground: #111418;
+  --destructive: #c4211b;
+  --border: #e3e5e8;
+  --input: #d5d8dd;
+  --ring: #0a5cff;
 
-  /* Accent for text and icons: links, highlights, active states. */
-  --brand: #2b3fe0;
-  /* Diagonal lines that texture the margin column. */
-  --hatch: oklch(0.875 0.012 85);
+  --chip: #f4f5f6;
+  --rail: #e3e5e8;
+  --signal: #00a05a;
 
-  /* Contribution graph, from no activity (1) to most activity (5). */
-  --chart-1: oklch(0.9 0.012 85);
-  --chart-2: #b3c0f5;
-  --chart-3: #7f95ee;
-  --chart-4: #4a63e6;
-  --chart-5: #2433b3;
+  --line-red: #d42a20;
+  --line-red-foreground: #ffffff;
+  --line-blue: #0a5cff;
+  --line-blue-foreground: #ffffff;
+  --line-amber: #ffb400;
+  --line-amber-foreground: #111418;
+
+  /* Information desk: an ink panel in light mode, a raised panel in dark mode. */
+  --desk: #111418;
+  --desk-foreground: #ffffff;
+
+  /* Contribution heatmap, empty to busiest. */
+  --chart-1: #e3e5e8;
+  --chart-2: #a6dcc0;
+  --chart-3: #5cc290;
+  --chart-4: #1ea86a;
+  --chart-5: #00804a;
 }
 
-/* Dark theme: the inverse. Warm paper on navy ink. */
 .dark {
-  /* Also in siteConfig.themeColors for the phone's browser bar. */
-  --background: #0a1220;
-  --foreground: var(--paper);
-  --card: #0e1a2b;
-  --card-foreground: var(--paper);
-  --popover: #101d31;
-  --popover-foreground: var(--paper);
-  --primary: #2f62e6;
-  --primary-foreground: var(--paper);
-  --secondary: #16233a;
-  --secondary-foreground: var(--paper);
-  --muted: #131f33;
-  --muted-foreground: #93a0b5;
-  --accent: #18263f;
-  --accent-foreground: var(--paper);
-  --destructive: #f2705f;
-  --border: #25334c;
-  --input: #2c3c58;
-  --ring: #7f9bff;
+  --background: #0e1116;
+  --foreground: #eef0f3;
+  --card: #161a21;
+  --card-foreground: #eef0f3;
+  --popover: #161a21;
+  --popover-foreground: #eef0f3;
+  --primary: #eef0f3;
+  --primary-foreground: #0e1116;
+  --secondary: #161a21;
+  --secondary-foreground: #eef0f3;
+  --muted: #161a21;
+  --muted-foreground: #a2a9b3;
+  --accent: #1f242d;
+  --accent-foreground: #eef0f3;
+  --destructive: #ff6b61;
+  --border: #232833;
+  --input: #2c323e;
+  --ring: #4d86ff;
 
-  --brand: #8ea8ff;
-  --hatch: #18243a;
+  --chip: #1f242d;
+  --rail: #232833;
+  --signal: #1fc47a;
 
-  --chart-1: #162239;
-  --chart-2: #24408f;
-  --chart-3: #3360d8;
-  --chart-4: #6688f7;
-  --chart-5: #b4c4ff;
+  --line-red: #ff5a4f;
+  --line-red-foreground: #0e1116;
+  --line-blue: #4d86ff;
+  --line-blue-foreground: #0e1116;
+  --line-amber: #ffb400;
+  --line-amber-foreground: #0e1116;
+
+  --desk: #1b2029;
+  --desk-foreground: #eef0f3;
+
+  --chart-1: #1f242d;
+  --chart-2: #154530;
+  --chart-3: #1b6e48;
+  --chart-4: #1fa065;
+  --chart-5: #3ddc91;
 }
 
 @layer base {
@@ -139,13 +154,11 @@
 
   html {
     @apply font-sans antialiased;
-    /* Stops iOS from enlarging text when the phone turns sideways. */
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
-    /* Safety net: nothing can make the page wider than the screen, so it
-       never drifts sideways on a phone. clip, unlike hidden, keeps
-       position: sticky working. */
     overflow-x: clip;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
   }
 
   body {
@@ -163,8 +176,6 @@
     text-wrap: pretty;
   }
 
-  /* Removes the grey flash on tap and the 300ms tap delay. Focus rings
-     below still show for keyboard users. */
   a,
   button,
   [role='button'],
@@ -175,33 +186,76 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--ring);
-    outline-offset: 2px;
+    outline: 3px solid var(--ring);
+    outline-offset: 3px;
   }
 
   ::selection {
-    background-color: color-mix(in oklab, var(--brand) 30%, transparent);
+    background-color: color-mix(in oklab, var(--line-blue) 25%, transparent);
   }
 
   @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
     *,
     *::before,
     *::after {
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
-      scroll-behavior: auto !important;
     }
   }
 }
 
-/* Diagonal hatching that textures the margin column. */
-@utility hatch {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    var(--hatch) 0,
-    var(--hatch) 1px,
-    transparent 1px,
-    transparent 7px
-  );
+/* Hero map: each line draws itself once on load. Pure CSS, so it runs before hydration. */
+@utility map-line {
+  fill: none;
+  stroke-width: 14;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: map-draw 1.6s cubic-bezier(0.6, 0, 0.2, 1) forwards;
+}
+
+@utility map-labels {
+  opacity: 0;
+  animation: map-fade 0.5s 1.3s forwards;
+}
+
+@keyframes map-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes map-fade {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes signal-pulse {
+  70% {
+    box-shadow: 0 0 0 10px transparent;
+  }
+}
+
+@utility signal-pulse {
+  box-shadow: 0 0 0 0 var(--signal);
+  animation: signal-pulse 2s infinite;
+}
+
+/* Hero text entrance, also CSS only. Stagger with [animation-delay:…]. */
+@utility rise-in {
+  animation: rise-in 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
 }

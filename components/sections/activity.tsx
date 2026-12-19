@@ -1,8 +1,5 @@
 import { ArrowUpRight } from 'lucide-react';
 
-import RailLabel from '@/components/common/rail-label';
-import RailNote from '@/components/common/rail-note';
-import SectionRow from '@/components/common/section-row';
 import { getContributions } from '@/lib/github';
 import { describeDay, getMonthLabels } from '@/lib/utils';
 
@@ -18,27 +15,32 @@ const levelClasses = [
 const GITHUB_USERNAME = 'molamikedevs';
 const PROFILE_URL = `https://github.com/${GITHUB_USERNAME}`;
 
+const cardClass =
+  'flex min-w-0 flex-col gap-5 rounded-[26px] bg-card p-5 sm:p-8';
+
 export default async function Activity() {
   const contributions = await getContributions(GITHUB_USERNAME);
 
   if (!contributions) {
     return (
-      <section aria-labelledby="activity">
-        <SectionRow rail={<RailLabel id="activity">Activity</RailLabel>}>
-          <p className="text-[15px] leading-7 text-muted-foreground">
-            The activity graph could not load.{' '}
-            <a
-              href={PROFILE_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="font-medium text-brand underline underline-offset-4"
-            >
-              See my activity on GitHub
-            </a>
-            .
-          </p>
-        </SectionRow>
-      </section>
+      <article aria-labelledby="activity-title" className={cardClass}>
+        <h3 id="activity-title" className="text-2xl font-extrabold">
+          Activity
+        </h3>
+        <p className="text-[15px] leading-7 text-muted-foreground">
+          The activity graph could not load.{' '}
+          <a
+            href={PROFILE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-sm font-bold text-foreground underline underline-offset-4"
+          >
+            See my activity on GitHub
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+          .
+        </p>
+      </article>
     );
   }
 
@@ -50,19 +52,38 @@ export default async function Activity() {
   const columns = { gridTemplateColumns: `repeat(${weeks}, minmax(0, 1fr))` };
 
   return (
-    <section aria-labelledby="activity">
-      <SectionRow
-        rail={
-          <>
-            <RailLabel id="activity">Activity</RailLabel>
-            <RailNote>{total} contributions in the last year.</RailNote>
-          </>
-        }
-      >
+    <article aria-labelledby="activity-title" className={cardClass}>
+      <div className="flex items-end justify-between gap-4">
+        <h3 id="activity-title" className="flex flex-col">
+          <span
+            data-motion="count"
+            data-count={total}
+            className="text-[clamp(3.5rem,8vw,6rem)] leading-[0.9] font-extrabold tracking-[-0.04em] tabular-nums"
+          >
+            {total.toLocaleString('en-US')}
+          </span>
+          <span className="mt-2 text-[15px] font-semibold text-muted-foreground">
+            contributions on GitHub in the last year
+          </span>
+        </h3>
+
+        <a
+          href={PROFILE_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-11 shrink-0 items-center gap-1 rounded-full text-[15px] font-bold underline underline-offset-4"
+        >
+          GitHub
+          <span className="sr-only"> (opens in a new tab)</span>
+          <ArrowUpRight aria-hidden="true" className="size-4" />
+        </a>
+      </div>
+
+      <div className="mt-auto">
         <div
           aria-hidden="true"
           style={columns}
-          className="mb-1.5 grid h-4 gap-px font-mono text-[10px] text-muted-foreground sm:gap-0.5"
+          className="mb-1.5 grid h-4 gap-px text-[10px] font-semibold text-muted-foreground sm:gap-0.5"
         >
           {getMonthLabels(days, offset).map((label) => (
             <span
@@ -77,8 +98,9 @@ export default async function Activity() {
 
         <div
           role="img"
-          aria-label={`${total} contributions on GitHub in the last year`}
+          aria-label={`${total.toLocaleString('en-US')} contributions on GitHub in the last year`}
           style={columns}
+          data-motion="heat"
           className="grid grid-flow-col grid-rows-[repeat(7,auto)] gap-px sm:gap-0.5"
         >
           {Array.from({ length: offset }, (_, index) => (
@@ -89,37 +111,11 @@ export default async function Activity() {
             <span
               key={day.date}
               title={describeDay(day)}
-              className={`aspect-square rounded-[1px] sm:rounded-[2px] ${levelClasses[day.level]}`}
+              className={`aspect-square rounded-[2px] ${levelClasses[day.level]}`}
             />
           ))}
         </div>
-
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
-          <a
-            href={PROFILE_URL}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-1 text-sm font-medium underline underline-offset-4"
-          >
-            See it on GitHub
-            <ArrowUpRight aria-hidden="true" className="size-3.5" />
-          </a>
-
-          <p
-            aria-hidden="true"
-            className="flex items-center gap-1 font-mono text-[11px] text-muted-foreground"
-          >
-            Less
-            {levelClasses.map((levelClass) => (
-              <span
-                key={levelClass}
-                className={`size-2.5 rounded-[2px] ${levelClass}`}
-              />
-            ))}
-            More
-          </p>
-        </div>
-      </SectionRow>
-    </section>
+      </div>
+    </article>
   );
 }

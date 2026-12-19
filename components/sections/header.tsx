@@ -1,61 +1,74 @@
-import { MapPin } from 'lucide-react';
-import Image from 'next/image';
+import { ArrowUpRight } from 'lucide-react';
+import Link from 'next/link';
 
 import AskAiButton from '@/components/chat/ask-ai-button';
-import SectionRow from '@/components/common/section-row';
 import ThemeToggle from '@/components/theme/theme-toggle';
 import { siteConfig } from '@/config/site';
 
+const sections = [
+  { label: 'Work', href: '#work' },
+  { label: 'Stack', href: '#stack' },
+  { label: 'Contact', href: '#contact' },
+];
+
 export default function Header() {
   return (
-    <header className="pt-[var(--safe-top)]">
-      <SectionRow
-        rail={
-          <Image
-            src="/icon.svg"
-            alt=""
-            width={56}
-            height={56}
-            preload
-            className="size-12 rounded-xl sm:ml-auto sm:size-14"
-          />
-        }
+    <header className="fixed inset-x-0 top-0 z-40 bg-background/85 pt-[var(--safe-top)] backdrop-blur-md">
+      <nav
+        aria-label="Primary"
+        className="mx-auto flex w-full max-w-[77.5rem] items-center justify-between gap-3 px-5 py-2.5 sm:px-8"
       >
-        <div className="flex items-start justify-between gap-4">
-          <div className="min-w-0">
-            <h1 className="font-serif text-4xl leading-none tracking-tight sm:text-5xl">
-              {siteConfig.name}
-            </h1>
+        <Link
+          href="/"
+          className="flex min-h-11 items-center gap-2 rounded-full text-base font-extrabold sm:gap-2.5 sm:text-lg"
+        >
+          <span
+            aria-hidden="true"
+            className="grid size-8 place-items-center rounded-full bg-primary text-xs sm:size-9 sm:text-[13px] text-primary-foreground"
+          >
+            MD
+          </span>
+          <span className="whitespace-nowrap max-[23rem]:sr-only">
+            {siteConfig.name}
+          </span>
+        </Link>
 
-            <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
-              <span>{siteConfig.role}</span>
+        <ul className="flex items-center gap-1 text-[15px] font-semibold">
+          {sections.map((section) => (
+            <li key={section.href} className="max-sm:hidden">
+              <a
+                href={section.href}
+                className="inline-flex min-h-11 items-center rounded-full px-3.5 transition-colors hover:bg-card"
+              >
+                {section.label}
+              </a>
+            </li>
+          ))}
 
-              {siteConfig.availability.open && (
-                <span className="inline-flex items-center gap-1.5">
-                  <span
-                    aria-hidden="true"
-                    className="size-1.5 rounded-full bg-emerald-500"
-                  />
-                  {siteConfig.availability.label}
-                </span>
-              )}
-            </p>
+          <li className="sm:hidden">
+            <AskAiButton iconOnly />
+          </li>
 
-            <p className="mt-2 font-serif text-[17px] leading-6 text-foreground/80 italic">
-              {siteConfig.person}
-            </p>
+          {siteConfig.cv.available && (
+            <li>
+              <a
+                href={siteConfig.cv.path}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-11 items-center gap-1 rounded-full bg-primary px-4 font-bold text-primary-foreground transition-opacity sm:px-5 hover:opacity-85"
+              >
+                CV
+                <span className="sr-only"> (opens in a new tab)</span>
+                <ArrowUpRight aria-hidden="true" className="size-3.5" />
+              </a>
+            </li>
+          )}
 
-            <p className="mt-1.5 inline-flex items-start gap-1.5 text-sm leading-5 text-muted-foreground">
-              <MapPin aria-hidden="true" className="mt-0.5 size-3.5 shrink-0" />
-              {siteConfig.location.label}
-            </p>
-          </div>
-
-          <ThemeToggle />
-        </div>
-
-        <AskAiButton className="mt-5 sm:hidden" />
-      </SectionRow>
+          <li className="ml-1">
+            <ThemeToggle />
+          </li>
+        </ul>
+      </nav>
     </header>
   );
 }

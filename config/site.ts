@@ -1,16 +1,18 @@
 import type { Metadata, Viewport } from 'next';
 
+import { LOCATION } from '@/lib/location';
+
 export const siteConfig = {
   name: 'Molamike Devs',
   person: 'Lamin Foday',
   shortName: 'molamike',
-  role: 'Software Developer',
+  role: 'Software Engineer',
   url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://molamikedevs.com',
   description:
-    'Lamin Foday, software developer in Baku relocating to Dubai. I build fast, accessible web apps with React, Next.js and TypeScript, backed by PostgreSQL and Supabase.',
+    'Lamin Foday is a software engineer in Baku, moving to Dubai in January 2027. He builds full-stack web apps with Next.js, TypeScript, Supabase and PostgreSQL.',
   email: 'molamikedevs@gmail.com',
   location: {
-    label: 'Baku, relocating to Dubai, January 2027',
+    label: LOCATION.label,
     city: 'Baku',
     countryCode: 'AZ',
   },
@@ -23,17 +25,17 @@ export const siteConfig = {
     linkedin: 'https://www.linkedin.com/in/molamikedevs',
   },
   cv: {
-    path: '/cv.pdf',
+    path: '/Lamin-Foday-CV.pdf',
     available: true,
   },
   // Browser bar colors. Must match --background in globals.css for each theme.
   themeColors: {
-    light: '#f5f2ec',
-    dark: '#0a1220',
+    light: '#ffffff',
+    dark: '#0e1116',
   },
 } as const;
 
-const title = `${siteConfig.name} | ${siteConfig.person}, ${siteConfig.role}`;
+const title = `${siteConfig.person} | ${siteConfig.role}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -48,19 +50,22 @@ export const metadata: Metadata = {
   publisher: siteConfig.name,
   referrer: 'origin-when-cross-origin',
   keywords: [
-    'Software Developer',
-    'Frontend Developer',
-    'React Developer',
-    'Next.js Developer',
+    'Software Engineer',
+    'Junior Software Engineer',
+    'Full-stack Developer',
+    'React',
+    'Next.js',
     'TypeScript',
-    'Junior Developer Dubai',
+    'Supabase',
+    'PostgreSQL',
+    'Junior Software Engineer Dubai',
     'Baku',
     siteConfig.name,
     siteConfig.person,
   ],
 
   alternates: {
-    canonical: '/',
+    canonical: 'https://molamikedevs.com',
   },
 
   formatDetection: {
@@ -80,37 +85,23 @@ export const metadata: Metadata = {
     },
   },
 
+  // The preview image comes from app/opengraph-image.tsx and app/twitter-image.tsx.
   openGraph: {
     type: 'profile',
     locale: 'en_US',
-    url: '/',
+    url: 'https://molamikedevs.com',
     siteName: siteConfig.name,
     title,
     description: siteConfig.description,
     firstName: 'Lamin',
     lastName: 'Foday',
     username: siteConfig.shortName,
-    images: [
-      {
-        url: '/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: `${siteConfig.name}, ${siteConfig.person}, ${siteConfig.role}`,
-      },
-    ],
   },
 
-  // Uses the same image as Open Graph.
   twitter: {
     card: 'summary_large_image',
     title,
     description: siteConfig.description,
-    images: [
-      {
-        url: '/og-image.png',
-        alt: `${siteConfig.name}, ${siteConfig.person}, ${siteConfig.role}`,
-      },
-    ],
   },
 
   icons: {
@@ -125,8 +116,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  // Dark is the default theme. components/theme-color.tsx updates this
-  // when the visitor switches theme.
+  // components/theme/theme-color.tsx updates this to match the visitor's theme.
   themeColor: siteConfig.themeColors.dark,
   width: 'device-width',
   initialScale: 1,
@@ -151,11 +141,13 @@ export const personJsonLd = {
   },
   sameAs: [siteConfig.links.github, siteConfig.links.linkedin],
   knowsAbout: [
+    'Software engineering',
+    'Database design',
+    'PostgreSQL',
+    'Supabase',
     'React',
     'Next.js',
     'TypeScript',
     'JavaScript',
-    'PostgreSQL',
-    'Supabase',
   ],
 };

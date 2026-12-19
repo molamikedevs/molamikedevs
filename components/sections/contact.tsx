@@ -1,45 +1,62 @@
 import { ArrowUpRight } from 'lucide-react';
 
 import CopyButton from '@/components/common/copy-button';
-import RailLabel from '@/components/common/rail-label';
-import SectionRow from '@/components/common/section-row';
+import StationHeading from '@/components/common/station-heading';
 import { siteConfig } from '@/config/site';
+import { lineStyle } from '@/lib/line-style';
+import { LOCATION } from '@/lib/location';
+
+const profiles = [
+  { label: 'LinkedIn', href: siteConfig.links.linkedin },
+  { label: 'GitHub', href: siteConfig.links.github },
+];
 
 export default function Contact() {
+  const [emailUser, emailDomain] = siteConfig.email.split('@');
+
   return (
-    <section aria-labelledby="contact" className="flex flex-1 flex-col">
-      <SectionRow
-        rail={<RailLabel id="contact">Contact</RailLabel>}
-        className="flex-1"
+    <section
+      id="contact"
+      aria-labelledby="contact-title"
+      style={lineStyle('red')}
+      className="scroll-mt-24 pt-[clamp(4.5rem,9vw,7.5rem)] pb-10"
+    >
+      <StationHeading
+        id="contact-title"
+        kicker="Terminus"
+        title={LOCATION.terminus}
+      />
+
+      <p className="mt-4 max-w-[60ch] text-lg text-muted-foreground">
+        {LOCATION.contactLine} Email is the fastest way to reach me.
+      </p>
+
+      <a
+        href={`mailto:${siteConfig.email}`}
+        data-motion="email"
+        className="mt-6 block w-fit max-w-full rounded-lg text-[clamp(1.75rem,5.6vw,4.5rem)] leading-[1.05] font-extrabold tracking-[-0.03em] [overflow-wrap:anywhere] transition-colors hover:text-line-red"
       >
-        <p className="max-w-[52ch] text-lg leading-8">
-          I am looking for a junior developer role, remote or on-site. Email is
-          the fastest way to reach me.
-        </p>
+        {emailUser}
+        <wbr />@{emailDomain}
+      </a>
 
-        <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-3">
+      <div className="mt-7 flex flex-wrap items-center gap-2.5">
+        <CopyButton value={siteConfig.email} label="Copy address" />
+
+        {profiles.map((profile) => (
           <a
-            href={`mailto:${siteConfig.email}`}
-            className="font-serif text-2xl tracking-tight break-all underline decoration-brand/60 underline-offset-[6px] sm:text-3xl"
-          >
-            {siteConfig.email}
-          </a>
-
-          <CopyButton value={siteConfig.email} label="Copy address" />
-        </div>
-
-        <p className="mt-6 text-sm font-medium">
-          <a
-            href={siteConfig.links.linkedin}
+            key={profile.label}
+            href={profile.href}
             target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-1 underline underline-offset-4"
+            rel="noopener noreferrer"
+            className="inline-flex h-11 items-center gap-1 rounded-full bg-card px-5 text-[15px] font-bold transition-colors hover:bg-accent"
           >
-            Or message me on LinkedIn
-            <ArrowUpRight aria-hidden="true" className="size-3.5" />
+            {profile.label}
+            <span className="sr-only"> (opens in a new tab)</span>
+            <ArrowUpRight aria-hidden="true" className="size-4" />
           </a>
-        </p>
-      </SectionRow>
+        ))}
+      </div>
     </section>
   );
 }

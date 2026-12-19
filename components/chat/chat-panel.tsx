@@ -2,8 +2,15 @@
 
 import { cn } from 'cn';
 import { ArrowUp, X } from 'lucide-react';
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from 'react';
 
+import TypedText from '@/components/chat/typed-text';
 import { useAssistantChat } from '@/components/chat/use-assistant-chat';
 
 type ChatPanelProps = {
@@ -26,6 +33,9 @@ const suggestions = [
   'Which technologies does he use?',
   'Is he open to work?',
 ];
+
+const BUBBLE_IN =
+  'motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-2 motion-safe:duration-300';
 
 function subscribeToPhone(onChange: () => void) {
   const query = window.matchMedia(PHONE_QUERY);
@@ -50,6 +60,11 @@ export default function ChatPanel({ id, isOpen, onClose }: ChatPanelProps) {
   const isPhone = useIsPhone();
 
   const isBusy = status !== 'idle';
+  const latestId = messages.at(-1)?.id;
+
+  const scrollToEnd = useCallback(() => {
+    if (log.current) log.current.scrollTop = log.current.scrollHeight;
+  }, []);
 
   // Move focus into the panel. On phones the sheet itself takes focus, so
   // the keyboard does not jump up before the visitor has read anything.
@@ -59,7 +74,6 @@ export default function ChatPanel({ id, isOpen, onClose }: ChatPanelProps) {
     else input.current?.focus();
   }, [isOpen, isPhone]);
 
-  // Escape closes the panel from anywhere on the page.
   useEffect(() => {
     if (!isOpen) return;
 
@@ -71,10 +85,27 @@ export default function ChatPanel({ id, isOpen, onClose }: ChatPanelProps) {
     return () => document.removeEventListener('keydown', closeOnEscape);
   }, [isOpen, onClose]);
 
-  // Keep the newest text in view while the answer streams in.
+  // Larger screens: a click anywhere outside the panel closes it. The
+  // buttons that open it are skipped so they do not reopen it straight away.
   useEffect(() => {
-    if (log.current) log.current.scrollTop = log.current.scrollHeight;
-  }, [messages, error]);
+    if (!isOpen || isPhone) return;
+
+    function closeOnOutsideClick(event: PointerEvent) {
+      const target = event.target;
+      if (!(target instanceof Element) || panel.current?.contains(target))
+        return;
+      if (target.closest(`[aria-controls="${id}"]`)) return;
+      onClose();
+    }
+
+    document.addEventListener('pointerdown', closeOnOutsideClick);
+    return () =>
+      document.removeEventListener('pointerdown', closeOnOutsideClick);
+  }, [isOpen, isPhone, id, onClose]);
+
+  useEffect(() => {
+    scrollToEnd();
+  }, [messages, error, scrollToEnd]);
 
   // Phones: size the sheet to the part of the screen the keyboard leaves
   // visible, so the input always sits just above the keyboard.
@@ -91,7 +122,7 @@ export default function ChatPanel({ id, isOpen, onClose }: ChatPanelProps) {
       sheet.style.setProperty('--sheet-top', `${viewport.offsetTop}px`);
       sheet.dataset.keyboard = keyboardOpen ? 'open' : 'closed';
 
-      if (log.current) log.current.scrollTop = log.current.scrollHeight;
+      scrollToEnd();
     };
 
     fitToViewport();
@@ -102,7 +133,7 @@ export default function ChatPanel({ id, isOpen, onClose }: ChatPanelProps) {
       viewport.removeEventListener('resize', fitToViewport);
       viewport.removeEventListener('scroll', fitToViewport);
     };
-  }, [isOpen, isPhone]);
+  }, [isOpen, isPhone, scrollToEnd]);
 
   // Phones: freeze the page behind the sheet and restore the scroll
   // position on close. Plain overflow: hidden is not enough on iOS.
@@ -163,41 +194,52 @@ export default function ChatPanel({ id, isOpen, onClose }: ChatPanelProps) {
       onKeyDown={trapFocus}
       className={cn(
         'group/sheet fixed z-50 flex-col overflow-hidden bg-popover text-popover-foreground outline-none',
-        // Phones: a full-screen sheet sized to the area above the keyboard.
         'inset-x-0 top-0 h-[var(--sheet-height,100dvh)] translate-y-[var(--sheet-top,0px)] pt-[var(--safe-top)]',
-        // Larger screens: a floating panel above the launcher.
-        'sm:inset-x-auto sm:top-auto sm:right-4 sm:bottom-18 sm:h-[min(30rem,calc(100dvh-6rem))] sm:w-sm sm:translate-y-0 sm:rounded-xl sm:border sm:pt-0 sm:shadow-lg',
-        // Slides up like a native sheet. Skipped for reduced motion.
-        'motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-6 motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.32,0.72,0,1)] sm:motion-safe:slide-in-from-bottom-2 sm:motion-safe:duration-200',
+        'sm:inset-x-auto sm:top-auto sm:right-5 sm:bottom-20 sm:h-[min(34rem,calc(100dvh-7rem))] sm:w-[24rem] sm:translate-y-0 sm:rounded-[26px] sm:pt-0 sm:shadow-[0_30px_70px_-24px_rgba(0,0,0,0.45)] sm:ring-1 sm:ring-rail',
+        'motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-6 motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.32,0.72,0,1)] sm:motion-safe:slide-in-from-bottom-3 sm:motion-safe:duration-200',
         isOpen ? 'flex' : 'hidden',
       )}
     >
-      <div className="flex items-center justify-between gap-3 border-b border-dashed py-1.5 pr-1.5 pl-4 sm:py-2.5 sm:pr-2">
-        <h2 id={TITLE_ID} className="font-serif text-[17px] leading-6 italic">
-          Ask about my work
-        </h2>
+      <div className="flex items-center gap-3 py-3 pr-2 pl-5">
+        <span
+          aria-hidden="true"
+          className="size-5 shrink-0 rounded-full border-[5px] border-foreground bg-line-blue"
+        />
+        <div className="min-w-0 flex-1">
+          <h2 id={TITLE_ID} className="text-lg leading-6 font-extrabold">
+            Information desk
+          </h2>
+          <p className="text-[13px] font-medium text-muted-foreground">
+            Answers from my CV and this site
+          </p>
+        </div>
 
         <button
           type="button"
           onClick={onClose}
           aria-label="Close the assistant"
-          className="grid size-11 cursor-pointer place-items-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground sm:size-8"
+          className="grid size-11 cursor-pointer place-items-center rounded-full text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
         >
-          <X aria-hidden="true" className="size-5 sm:size-4" />
+          <X aria-hidden="true" className="size-5" />
         </button>
       </div>
+
+      <div
+        aria-hidden="true"
+        className="mx-5 h-1.5 rounded-full bg-line-blue"
+      />
 
       <div
         ref={log}
         role="log"
         aria-live="polite"
-        className="flex flex-1 flex-col gap-4 overflow-y-auto overscroll-contain px-4 py-4"
+        className="flex flex-1 flex-col gap-3 overflow-y-auto overscroll-contain px-5 py-5"
       >
         {messages.length === 0 && (
           <>
-            <p className="text-[15px] leading-6 text-muted-foreground sm:text-sm">
-              An AI assistant that answers from my CV and this page. Ask it
-              anything about my projects, skills or background.
+            <p className="text-[15px] leading-6 text-muted-foreground">
+              Ask anything about my projects, skills or background. Pick a
+              question to start.
             </p>
 
             <ul className="flex flex-col items-start gap-2">
@@ -207,8 +249,12 @@ export default function ChatPanel({ id, isOpen, onClose }: ChatPanelProps) {
                     type="button"
                     onClick={() => sendMessage(suggestion)}
                     disabled={isBusy}
-                    className="min-h-11 cursor-pointer rounded-md border px-3 py-2 text-left text-sm transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-50 sm:min-h-0 sm:px-2.5 sm:py-1.5 sm:text-[13px]"
+                    className="inline-flex min-h-11 cursor-pointer items-center gap-2.5 rounded-full bg-chip py-2 pr-4 pl-3 text-left text-sm font-semibold transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-50"
                   >
+                    <span
+                      aria-hidden="true"
+                      className="size-3 shrink-0 rounded-full border-[3px] border-line-blue bg-popover"
+                    />
                     {suggestion}
                   </button>
                 </li>
@@ -221,18 +267,40 @@ export default function ChatPanel({ id, isOpen, onClose }: ChatPanelProps) {
           message.role === 'user' ? (
             <p
               key={message.id}
-              className="ml-8 self-end rounded-lg bg-secondary px-3 py-2 text-[15px] leading-6 break-words text-secondary-foreground sm:text-sm"
+              className={cn(
+                'ml-10 self-end rounded-[20px] rounded-br-md bg-line-blue px-4 py-2.5 text-[15px] leading-6 break-words text-line-blue-foreground',
+                BUBBLE_IN,
+              )}
             >
               {message.content}
             </p>
           ) : (
             <p
               key={message.id}
-              className="border-l border-brand/60 pl-3 text-[15px] leading-6 break-words whitespace-pre-wrap sm:text-sm"
+              className={cn(
+                'mr-8 self-start rounded-[20px] rounded-bl-md bg-chip px-4 py-2.5 text-[15px] leading-6 break-words whitespace-pre-wrap',
+                BUBBLE_IN,
+              )}
             >
-              {message.content || (
-                <span className="font-serif text-muted-foreground italic">
-                  Thinking...
+              {message.content ? (
+                <TypedText
+                  text={message.content}
+                  isStreaming={
+                    status === 'streaming' && message.id === latestId
+                  }
+                  onType={scrollToEnd}
+                />
+              ) : (
+                <span role="status" className="flex h-6 items-center gap-1.5">
+                  <span className="sr-only">Thinking</span>
+                  {[0, 150, 300].map((delay) => (
+                    <span
+                      key={delay}
+                      aria-hidden="true"
+                      style={{ animationDelay: `${delay}ms` }}
+                      className="size-2 rounded-full bg-line-blue motion-safe:animate-bounce"
+                    />
+                  ))}
                 </span>
               )}
             </p>
@@ -246,35 +314,34 @@ export default function ChatPanel({ id, isOpen, onClose }: ChatPanelProps) {
         )}
       </div>
 
-      <form
-        onSubmit={submitQuestion}
-        className="flex items-center gap-2 border-t border-dashed p-2"
-      >
-        <input
-          ref={input}
-          type="text"
-          value={draft}
-          onChange={(event) => setDraft(event.target.value)}
-          maxLength={MAX_QUESTION_LENGTH}
-          aria-label="Your question"
-          placeholder="Type a question"
-          autoComplete="off"
-          enterKeyHint="send"
-          className="h-11 min-w-0 flex-1 rounded-md border bg-background px-3 text-base placeholder:text-muted-foreground sm:h-9 sm:text-sm"
-        />
+      <form onSubmit={submitQuestion} className="px-3 pb-2">
+        <div className="flex items-center gap-2 rounded-full bg-chip p-1.5 pl-4 focus-within:ring-3 focus-within:ring-line-blue">
+          <input
+            ref={input}
+            type="text"
+            value={draft}
+            onChange={(event) => setDraft(event.target.value)}
+            maxLength={MAX_QUESTION_LENGTH}
+            aria-label="Your question"
+            placeholder="Type a question"
+            autoComplete="off"
+            enterKeyHint="send"
+            className="h-10 min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-muted-foreground sm:text-[15px]"
+          />
 
-        <button
-          type="submit"
-          disabled={isBusy || draft.trim() === ''}
-          aria-label="Send question"
-          className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-md bg-primary text-primary-foreground transition-opacity disabled:cursor-not-allowed disabled:opacity-40 sm:size-9"
-        >
-          <ArrowUp aria-hidden="true" className="size-4" />
-        </button>
+          <button
+            type="submit"
+            disabled={isBusy || draft.trim() === ''}
+            aria-label="Send question"
+            className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-full bg-line-blue text-line-blue-foreground transition-opacity disabled:cursor-not-allowed disabled:opacity-40 sm:size-10"
+          >
+            <ArrowUp aria-hidden="true" className="size-4" />
+          </button>
+        </div>
       </form>
 
       {/* The home indicator gap only matters while the keyboard is down. */}
-      <p className="px-4 pb-[calc(0.625rem+var(--safe-bottom))] font-mono text-[10px] leading-4 text-muted-foreground group-data-[keyboard=open]/sheet:pb-2.5 sm:pb-2.5">
+      <p className="px-5 pb-[calc(0.625rem+var(--safe-bottom))] text-[11px] leading-4 text-muted-foreground group-data-[keyboard=open]/sheet:pb-2.5 sm:pb-3">
         AI answers can be wrong. My CV is the reference.
       </p>
     </div>
