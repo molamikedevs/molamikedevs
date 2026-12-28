@@ -54,7 +54,7 @@ export default function TypedText({
       <span aria-hidden="true">
         {shown}
         {isTyping && (
-          <span className="ml-0.5 inline-block h-[1.1em] w-0.5 translate-y-[0.2em] animate-pulse rounded-full bg-line-blue" />
+          <span className="ml-0.5 inline-block h-[1.1em] w-0.5 translate-y-[0.2em] animate-pulse rounded-full bg-pen" />
         )}
       </span>
     </>

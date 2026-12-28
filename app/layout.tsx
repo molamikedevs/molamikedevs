@@ -2,7 +2,7 @@ import { ThemeProvider } from 'next-themes';
 
 import ChatWidget from '@/components/chat/chat-widget';
 import ThemeColor from '@/components/theme/theme-color';
-import { figtree } from '@/config/fonts';
+import { besley, figtree } from '@/config/fonts';
 import { personJsonLd } from '@/config/site';
 
 import './globals.css';
@@ -16,7 +16,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${figtree.variable} h-full`}
+      className={`${figtree.variable} ${besley.variable} h-full`}
       suppressHydrationWarning
     >
       <body className="flex min-h-full flex-col">

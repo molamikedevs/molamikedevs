@@ -14,52 +14,52 @@ export default function OpengraphImage() {
         flexDirection: 'column',
         justifyContent: 'space-between',
         padding: 72,
-        background: '#eae6dd',
-        color: '#1a1815',
+        background: '#2b3fe0',
+        color: '#ffffff',
       }}
     >
-      <div style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
-        <div
-          style={{
-            width: 64,
-            height: 64,
-            borderRadius: 16,
-            background: '#1a1815',
-            color: '#eae6dd',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            fontSize: 26,
-            fontWeight: 700,
-          }}
-        >
-          MD
-        </div>
-        <div style={{ fontSize: 30 }}>Molamike Devs</div>
-      </div>
+      <div style={{ fontSize: 34 }}>Molamike Devs</div>
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
-        <div style={{ fontSize: 72, lineHeight: 1.05, letterSpacing: -2 }}>
-          I design and build software end to end, from the database schema to
-          the screen.
-        </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+      <div
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          fontSize: 84,
+          lineHeight: 1.1,
+          letterSpacing: -2,
+        }}
+      >
+        <div>I teach English, and I build</div>
+        <div style={{ display: 'flex', alignItems: 'center' }}>
+          the
           <div
             style={{
               display: 'flex',
-              padding: '10px 22px',
-              borderRadius: 999,
-              background: '#ebc3bd',
-              fontSize: 28,
-              fontWeight: 700,
+              margin: '0 22px',
+              padding: '0 14px',
+              borderRadius: 8,
+              background: '#ffe45c',
+              color: '#10163f',
             }}
           >
-            Lamin Foday
+            software
           </div>
-          <div style={{ fontSize: 28, color: '#5a564f' }}>
-            Software Engineer
-          </div>
+          my students
         </div>
+        <div>learn on.</div>
+      </div>
+
+      <div
+        style={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          paddingTop: 28,
+          borderTop: '6px solid #ffffff',
+          fontSize: 34,
+        }}
+      >
+        <div>Lamin Foday</div>
+        <div>Software Engineer</div>
       </div>
     </div>,
     size,

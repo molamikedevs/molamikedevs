@@ -15,7 +15,7 @@ export const knowledge = {
   notes: [
     'Dersly is live at dersly.pro and is used by his own private English students, online and in person.',
     'He built TinyMoviez Dashboard without a framework on purpose, to prove he understands the code beneath the frameworks.',
-    'His CV is linked from the About section of this site.',
+    'His CV is linked in the header of this site.',
   ],
   education: [
     'BSc Computer Science, University of the People, 2024 to 2028 (in progress)',

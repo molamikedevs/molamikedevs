@@ -31,7 +31,7 @@ export const siteConfig = {
   // Browser bar colors. Must match --background in globals.css for each theme.
   themeColors: {
     light: '#ffffff',
-    dark: '#0e1116',
+    dark: '#0c1136',
   },
 } as const;
 
