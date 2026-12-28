@@ -45,7 +45,7 @@ export default function CopyButton({ value, label }: CopyButtonProps) {
     <button
       type="button"
       onClick={copyValue}
-      className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-full bg-primary px-5 text-[15px] font-bold text-primary-foreground transition-opacity hover:opacity-85"
+      className="inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-lg bg-white px-5 font-bold text-marker-foreground transition-transform active:scale-[0.97]"
     >
       <Icon aria-hidden="true" className="size-4" />
       <span aria-live="polite">{text}</span>

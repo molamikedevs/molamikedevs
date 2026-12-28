@@ -56,7 +56,7 @@ I'm a self-taught **Frontend Developer** working across the **React and Next.js 
 
 A learning platform I built for my own English students and use with them. Students sign in to access their homework and materials, and take a placement test that sets their level. Teachers manage students, groups and assignments from one place.
 **Stack:** `Next.js` `TypeScript` `Supabase` `Tailwind CSS` `shadcn/ui` `Vercel`
-🔗 [Live](https://dersly.pro) · [Code](https://github.com/molamikedevs/dersly)
+🔗 [Live](https://dersly.pro) · [Teacher demo](https://dersly.pro/demo/teacher) · [Student demo](https://dersly.pro/demo/student) (real students use it, so the code is private)
 
 ### 🏢 [Estatly](https://estatly-three.vercel.app)
 
@@ -72,10 +72,7 @@ A movie dashboard built from scratch with a custom Vanilla JavaScript MVC archit
 
 📂 **Explore more:** [GitHub Repositories](https://github.com/molamikedevs?tab=repositories)
 
-
-
 ## 📊 GitHub Stats
-
 
 <p align="center">
   <img src="https://github-readme-streak-stats.herokuapp.com/?user=molamikedevs&theme=tokyonight&hide_border=true" alt="GitHub Streak" />
@@ -85,7 +82,7 @@ A movie dashboard built from scratch with a custom Vanilla JavaScript MVC archit
 
 ## 🤝 Let's Connect
 
-- 🌐 **Portfolio:** [molamikedevs.vercel.app](https://molamikedevs.com)
+- 🌐 **Portfolio:** [molamikedevs.com](https://molamikedevs.com)
 - 💼 **LinkedIn:** [Lamin Foday](https://www.linkedin.com/in/molamikedevs)
 - 📧 **Email:** molamikedevs@gmail.com
 

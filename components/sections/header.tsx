@@ -1,4 +1,5 @@
 import { ArrowUpRight } from 'lucide-react';
+import Image from 'next/image';
 import Link from 'next/link';
 
 import AskAiButton from '@/components/chat/ask-ai-button';
@@ -8,37 +9,40 @@ import { siteConfig } from '@/config/site';
 const sections = [
   { label: 'Work', href: '#work' },
   { label: 'Stack', href: '#stack' },
+  { label: 'Ask', href: '#ask' },
   { label: 'Contact', href: '#contact' },
 ];
 
 export default function Header() {
   return (
-    <header className="fixed inset-x-0 top-0 z-40 bg-background/85 pt-[var(--safe-top)] backdrop-blur-md">
+    <header className="gutter sticky top-0 z-40 bg-background pt-[var(--safe-top)]">
       <nav
         aria-label="Primary"
-        className="mx-auto flex w-full max-w-[77.5rem] items-center justify-between gap-3 px-5 py-2.5 sm:px-8"
+        className="flex min-h-18 items-center justify-between gap-3"
       >
         <Link
           href="/"
-          className="flex min-h-11 items-center gap-2 rounded-full text-base font-extrabold sm:gap-2.5 sm:text-lg"
+          className="flex min-h-11 items-center gap-2.5 rounded-lg text-base font-extrabold sm:text-lg"
         >
-          <span
-            aria-hidden="true"
-            className="grid size-8 place-items-center rounded-full bg-primary text-xs sm:size-9 sm:text-[13px] text-primary-foreground"
-          >
-            MD
-          </span>
+          <Image
+            src="/icon.svg"
+            alt=""
+            width={36}
+            height={36}
+            unoptimized
+            className="size-9"
+          />
           <span className="whitespace-nowrap max-[23rem]:sr-only">
             {siteConfig.name}
           </span>
         </Link>
 
-        <ul className="flex items-center gap-1 text-[15px] font-semibold">
+        <ul className="flex items-center gap-1 font-semibold">
           {sections.map((section) => (
-            <li key={section.href} className="max-sm:hidden">
+            <li key={section.href} className="max-md:hidden">
               <a
                 href={section.href}
-                className="inline-flex min-h-11 items-center rounded-full px-3.5 transition-colors hover:bg-card"
+                className="inline-flex min-h-11 items-center rounded-lg px-3.5 transition-colors hover:bg-card"
               >
                 {section.label}
               </a>
@@ -46,16 +50,20 @@ export default function Header() {
           ))}
 
           <li className="sm:hidden">
-            <AskAiButton iconOnly />
+            <AskAiButton iconOnly className="rounded-lg" />
+          </li>
+
+          <li>
+            <ThemeToggle />
           </li>
 
           {siteConfig.cv.available && (
-            <li>
+            <li className="ml-1">
               <a
                 href={siteConfig.cv.path}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-11 items-center gap-1 rounded-full bg-primary px-4 font-bold text-primary-foreground transition-opacity sm:px-5 hover:opacity-85"
+                className="inline-flex h-11 items-center gap-1 rounded-lg bg-primary px-4 font-bold text-primary-foreground transition-transform active:scale-[0.97] sm:px-5"
               >
                 CV
                 <span className="sr-only"> (opens in a new tab)</span>
@@ -63,10 +71,6 @@ export default function Header() {
               </a>
             </li>
           )}
-
-          <li className="ml-1">
-            <ThemeToggle />
-          </li>
         </ul>
       </nav>
     </header>

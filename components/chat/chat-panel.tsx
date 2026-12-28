@@ -195,7 +195,7 @@ export default function ChatPanel({ id, isOpen, onClose }: ChatPanelProps) {
       className={cn(
         'group/sheet fixed z-50 flex-col overflow-hidden bg-popover text-popover-foreground outline-none',
         'inset-x-0 top-0 h-[var(--sheet-height,100dvh)] translate-y-[var(--sheet-top,0px)] pt-[var(--safe-top)]',
-        'sm:inset-x-auto sm:top-auto sm:right-5 sm:bottom-20 sm:h-[min(34rem,calc(100dvh-7rem))] sm:w-[24rem] sm:translate-y-0 sm:rounded-[26px] sm:pt-0 sm:shadow-[0_30px_70px_-24px_rgba(0,0,0,0.45)] sm:ring-1 sm:ring-rail',
+        'sm:inset-x-auto sm:top-auto sm:right-5 sm:bottom-20 sm:h-[min(34rem,calc(100dvh-7rem))] sm:w-[24rem] sm:translate-y-0 sm:rounded-[26px] sm:pt-0 sm:shadow-[0_30px_70px_-24px_rgba(0,0,0,0.45)] sm:ring-1 sm:ring-border',
         'motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-6 motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.32,0.72,0,1)] sm:motion-safe:slide-in-from-bottom-3 sm:motion-safe:duration-200',
         isOpen ? 'flex' : 'hidden',
       )}
@@ -203,11 +203,11 @@ export default function ChatPanel({ id, isOpen, onClose }: ChatPanelProps) {
       <div className="flex items-center gap-3 py-3 pr-2 pl-5">
         <span
           aria-hidden="true"
-          className="size-5 shrink-0 rounded-full border-[5px] border-foreground bg-line-blue"
+          className="size-5 shrink-0 rounded-full border-[5px] border-foreground bg-pen"
         />
         <div className="min-w-0 flex-1">
           <h2 id={TITLE_ID} className="text-lg leading-6 font-extrabold">
-            Information desk
+            Ask about my work
           </h2>
           <p className="text-[13px] font-medium text-muted-foreground">
             Answers from my CV and this site
@@ -226,7 +226,7 @@ export default function ChatPanel({ id, isOpen, onClose }: ChatPanelProps) {
 
       <div
         aria-hidden="true"
-        className="mx-5 h-1.5 rounded-full bg-line-blue"
+        className="mx-5 h-1.5 rounded-full bg-pen"
       />
 
       <div
@@ -253,7 +253,7 @@ export default function ChatPanel({ id, isOpen, onClose }: ChatPanelProps) {
                   >
                     <span
                       aria-hidden="true"
-                      className="size-3 shrink-0 rounded-full border-[3px] border-line-blue bg-popover"
+                      className="size-3 shrink-0 rounded-full border-[3px] border-pen bg-popover"
                     />
                     {suggestion}
                   </button>
@@ -268,7 +268,7 @@ export default function ChatPanel({ id, isOpen, onClose }: ChatPanelProps) {
             <p
               key={message.id}
               className={cn(
-                'ml-10 self-end rounded-[20px] rounded-br-md bg-line-blue px-4 py-2.5 text-[15px] leading-6 break-words text-line-blue-foreground',
+                'ml-10 self-end rounded-[20px] rounded-br-md bg-pen px-4 py-2.5 text-[15px] leading-6 break-words text-pen-foreground',
                 BUBBLE_IN,
               )}
             >
@@ -298,7 +298,7 @@ export default function ChatPanel({ id, isOpen, onClose }: ChatPanelProps) {
                       key={delay}
                       aria-hidden="true"
                       style={{ animationDelay: `${delay}ms` }}
-                      className="size-2 rounded-full bg-line-blue motion-safe:animate-bounce"
+                      className="size-2 rounded-full bg-pen motion-safe:animate-bounce"
                     />
                   ))}
                 </span>
@@ -315,7 +315,7 @@ export default function ChatPanel({ id, isOpen, onClose }: ChatPanelProps) {
       </div>
 
       <form onSubmit={submitQuestion} className="px-3 pb-2">
-        <div className="flex items-center gap-2 rounded-full bg-chip p-1.5 pl-4 focus-within:ring-3 focus-within:ring-line-blue">
+        <div className="flex items-center gap-2 rounded-full bg-chip p-1.5 pl-4 focus-within:ring-3 focus-within:ring-pen">
           <input
             ref={input}
             type="text"
@@ -333,7 +333,7 @@ export default function ChatPanel({ id, isOpen, onClose }: ChatPanelProps) {
             type="submit"
             disabled={isBusy || draft.trim() === ''}
             aria-label="Send question"
-            className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-full bg-line-blue text-line-blue-foreground transition-opacity disabled:cursor-not-allowed disabled:opacity-40 sm:size-10"
+            className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-full bg-pen text-pen-foreground transition-opacity disabled:cursor-not-allowed disabled:opacity-40 sm:size-10"
           >
             <ArrowUp aria-hidden="true" className="size-4" />
           </button>

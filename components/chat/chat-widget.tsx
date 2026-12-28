@@ -43,14 +43,14 @@ export default function ChatWidget() {
         onClick={isOpen ? closePanel : openPanel}
         aria-expanded={isOpen}
         aria-controls={PANEL_ID}
-        className="fixed right-5 bottom-5 z-50 hidden h-12 cursor-pointer items-center gap-2.5 rounded-full bg-primary pr-5 pl-4 text-[15px] font-bold text-primary-foreground shadow-[0_14px_34px_-12px_rgba(0,0,0,0.5)] transition-transform hover:-translate-y-0.5 sm:inline-flex"
+        className="fixed right-5 bottom-5 z-50 hidden h-12 cursor-pointer items-center gap-2.5 rounded-full bg-marker pr-5 pl-4 text-[15px] font-bold text-marker-foreground ring-2 ring-marker-foreground shadow-[0_14px_34px_-12px_rgba(0,0,0,0.5)] transition-transform hover:-translate-y-0.5 sm:inline-flex"
       >
         {isOpen ? (
           <X aria-hidden="true" className="size-4" />
         ) : (
           <span
             aria-hidden="true"
-            className="size-3.5 rounded-full border-[3px] border-primary-foreground bg-line-blue"
+            className="size-3.5 rounded-full border-[3px] border-marker-foreground bg-pen"
           />
         )}
         {isOpen ? 'Close' : 'Ask AI'}
