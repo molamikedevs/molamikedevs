@@ -70,10 +70,10 @@ export const dersly: Project = {
     },
   ],
   image: {
-    src: '/dersly.png',
-    width: 2534,
-    height: 1328,
-    alt: "Dersly student home screen showing the next lesson and this week's homework",
+    src: '/dersly.webp',
+    width: 2880,
+    height: 1372,
+    alt: 'Dersly student home page, drawn like an exercise book, with a lesson that has started, the next topic and the level test',
   },
 };
 
@@ -100,18 +100,18 @@ export const estatly: Project = {
     },
   ],
   image: {
-    src: '/estatly.png',
-    width: 2423,
-    height: 1410,
-    alt: 'Estatly agency dashboard showing listings waiting for approval, upcoming viewings and totals for listings, offers, clients and viewings',
+    src: '/estatly.webp',
+    width: 2856,
+    height: 1620,
+    alt: 'Estatly page for today, led by a photo of the next home to view, with later viewings beside it and three homes waiting for approval below',
   },
 };
 
 export const estatlyListings: ProjectImage = {
-  src: '/estatly-properties.png',
-  width: 2412,
-  height: 1398,
-  alt: 'Estatly property listings with prices, status and filters',
+  src: '/estatly-properties.webp',
+  width: 2856,
+  height: 1676,
+  alt: 'Estatly property list with large photos, prices, a search box and filters for rent and sale',
 };
 
 export const tinymoviez: Project = {

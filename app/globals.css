@@ -43,7 +43,6 @@
   --color-estatly-off: var(--estatly-off);
   --color-estatly-border: var(--estatly-border);
   --color-estatly-accent: var(--estatly-accent);
-  --color-estatly-gold: var(--estatly-gold);
   --color-tinymoviez: var(--tinymoviez);
   --color-tinymoviez-foreground: var(--tinymoviez-foreground);
   --color-chart-1: var(--chart-1);
@@ -102,13 +101,12 @@
   /* Each project keeps the colours of its own app, in both themes. */
   --dersly: #bf2838;
   --dersly-foreground: #ffffff;
-  --estatly: #0a0e15;
-  --estatly-foreground: #eef2f8;
-  --estatly-muted: #c0c9d8;
-  --estatly-off: #8a95a8;
-  --estatly-border: #263041;
-  --estatly-accent: #b4cff5;
-  --estatly-gold: #ffc65c;
+  --estatly: #1d1518;
+  --estatly-foreground: #f6f0f2;
+  --estatly-muted: #bfb2b7;
+  --estatly-off: #9d8e94;
+  --estatly-border: #46373d;
+  --estatly-accent: #f09aaf;
   --tinymoviez: #06b9aa;
   --tinymoviez-foreground: #04211e;
 
