@@ -22,7 +22,7 @@ export default function Header() {
       >
         <Link
           href="/"
-          className="flex min-h-11 items-center gap-2.5 rounded-lg text-base font-extrabold sm:text-lg"
+          className="flex min-h-11 items-center gap-2.5 rounded-lg text-base font-extrabold max-[24rem]:text-sm sm:text-lg"
         >
           <Image
             src="/icon.svg"

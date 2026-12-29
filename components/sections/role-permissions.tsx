@@ -42,7 +42,7 @@ export default function RolePermissions() {
             aria-pressed={option === role}
             className={cn(
               'min-h-12 cursor-pointer border-b-4 border-transparent py-1 text-estatly-muted transition-colors duration-200',
-              option === role && 'border-estatly-gold text-estatly-gold',
+              option === role && 'border-estatly-accent text-estatly-accent',
             )}
           >
             {option}

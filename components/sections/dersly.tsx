@@ -52,17 +52,19 @@ export default function Dersly() {
           </div>
           <p className="mt-4 max-w-[40ch]">
             {dersly.codeNote}{' '}
-            <a href="#contact" className="font-bold underline underline-offset-4">
+            <a
+              href="#contact"
+              className="font-bold underline underline-offset-4"
+            >
               Ask me for a walkthrough
             </a>
             .
           </p>
         </div>
 
-        {/* The crop ends above a row of cards that the full screenshot cuts in half. */}
         <div
           data-motion="shot"
-          className="aspect-[2534/1165] overflow-hidden rounded-l-[1.125rem] max-lg:ml-5"
+          className="overflow-hidden rounded-l-[1.125rem] max-lg:ml-5"
         >
           <Image
             src={dersly.image.src}
