@@ -1,8 +1,8 @@
 import { ArrowUpRight } from 'lucide-react';
 import Image from 'next/image';
-import Link from 'next/link';
 
 import AskAiButton from '@/components/chat/ask-ai-button';
+import LogoLink from '@/components/common/logo-link';
 import ThemeToggle from '@/components/theme/theme-toggle';
 import { siteConfig } from '@/config/site';
 
@@ -20,10 +20,7 @@ export default function Header() {
         aria-label="Primary"
         className="flex min-h-18 items-center justify-between gap-3"
       >
-        <Link
-          href="/"
-          className="flex min-h-11 items-center gap-2.5 rounded-lg text-base font-extrabold max-[24rem]:text-sm sm:text-lg"
-        >
+        <LogoLink className="flex min-h-11 items-center gap-2.5 rounded-lg text-base font-extrabold max-[24rem]:text-sm sm:text-lg">
           <Image
             src="/icon.svg"
             alt=""
@@ -35,7 +32,7 @@ export default function Header() {
           <span className="whitespace-nowrap max-[23rem]:sr-only">
             {siteConfig.name}
           </span>
-        </Link>
+        </LogoLink>
 
         <ul className="flex items-center gap-1 font-semibold">
           {sections.map((section) => (
